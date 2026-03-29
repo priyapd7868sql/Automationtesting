@@ -1,0 +1,105 @@
+package testingng;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.testng.annotations.AfterClass;
+import org.testng.annotations.BeforeClass;
+import org.testng.annotations.Test;
+
+public class Bankingsiteautomation {
+	WebDriver driver;
+	@BeforeClass
+	public void setup() {
+		driver = new ChromeDriver();
+		driver.manage().window().maximize();
+		driver.get("https://www.globalsqa.com/angularJs-protractor/BankingProject/");
+	}
+		
+	
+	//customer login
+		@Test(priority = 1) 
+		public void CustomerLogin() throws InterruptedException {
+		driver.findElement(By.xpath("//button[text()='Home']")).click();
+		driver.findElement(By.xpath("//button[text()='Customer Login']")).click();
+		driver.findElement(By.id("userSelect")).click();
+		driver.findElement(By.xpath("//option[contains(text(),'Harry Potter')]")).click();
+        driver.findElement(By.xpath("//button[text()='Login']")).click();
+        Thread.sleep(2000);
+		}
+   //Deposit
+        @Test(priority = 2, dependsOnMethods="CustomerLogin") 
+        public void Deposit() {
+        driver.findElement(By.xpath("//button[@ng-click='deposit()']")).click();
+        driver.findElement(By.xpath("//input[@placeholder='amount']")).sendKeys("1000");
+        driver.findElement(By.xpath("//button[text()='Deposit']")).click();
+        }
+        //Withdrawal
+        @Test(priority = 3, dependsOnMethods="Deposit")
+        public void Withdrawal() {
+        driver.findElement(By.xpath("//button[@ng-click='withdrawal()']")).click();
+        driver.findElement(By.xpath("//input[@placeholder='amount']")).sendKeys("500");
+        driver.findElement(By.xpath("//button[text()='Withdraw']")).click();
+        }
+        //Transactions
+        @Test(priority = 4, dependsOnMethods="Deposit")
+        public void Transactions() throws InterruptedException {
+        driver.findElement(By.xpath("//button[@ng-click='transactions()']")).click();
+        Thread.sleep(1000);
+        }
+        //Logout
+        @Test(priority = 5)
+        public void Logout() {
+        driver.findElement(By.xpath("//button[text()='Logout']")).click();
+        }
+        //Negative Test
+        @Test(priority = 6)
+        public void negativetest() {
+        driver.findElement(By.xpath("//button[text()='Customer Login']")).click();
+        driver.findElement(By.xpath("//button[text()='Login']")).click();
+        }
+        //BankManager Login
+        @Test(priority = 7)
+        public void ManagerLogin() {
+        driver.findElement(By.xpath("//button[text()='Bank Manager Login']")).click();
+        }
+        //Add customer
+        @Test(priority = 8) 
+        public void addCustomer() throws InterruptedException {
+        driver.findElement(By.xpath("//button[@ng-click='addCust()']")).click();
+        driver.findElement(By.xpath("//input[@placeholder='First Name']")).sendKeys("Harry");
+        driver.findElement(By.xpath("//input[@placeholder='Last Name']")).sendKeys("Potter");
+        driver.findElement(By.xpath("//input[@placeholder='Post Code']")).sendKeys("600001");
+        driver.findElement(By.xpath("//button[text()='Add Customer']")).click();
+        Thread.sleep(2000);
+        driver.switchTo().alert().accept();
+    }
+        //OpenAccount
+        @Test(priority = 9)
+        public void openAccount() throws InterruptedException {
+        driver.findElement(By.xpath("//button[@ng-click='openAccount()']")).click();
+        driver.findElement(By.id("userSelect")).click();
+        driver.findElement(By.xpath("//option[contains(text(),'HarryPotter')]")).click();
+        driver.findElement(By.id("currency")).click();
+        driver.findElement(By.xpath("//option[text()='Rupee']")).click();
+        driver.findElement(By.xpath("//button[text()='Process']")).click();
+        Thread.sleep(2000);
+        driver.switchTo().alert().accept();
+        	    }
+
+        @AfterClass
+        public void close() {
+
+            driver.quit();
+        }
+    }
+===============================================
+    Default test
+    Tests run: 9, Failures: 2, Skips: 0
+===============================================
+
+
+===============================================
+Default suite
+Total tests run: 9, Passes: 7, Failures: 2, Skips: 0
+===============================================
